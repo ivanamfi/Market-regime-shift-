@@ -1,0 +1,446 @@
+Here is a practical project plan built around your current scope: 4-regime ML market regime detection using zero rates, FX volatility, and CDS spreads, with CVA use kept as a later application layer.
+
+Project Plan
+
+1. Project Aim
+
+Build a machine learning framework that detects four latent market regimes from market risk indicators and produces an interpretable regime history, regime probabilities, and transition dynamics.
+
+The first version should answer:
+	•	What regimes are present in the data?
+	•	When does the market switch between them?
+	•	What characterizes each regime?
+	•	How persistent is each regime?
+
+A later extension can connect those regimes to CVA sensitivity and stress analysis.
+
+⸻
+
+2. Scope for Phase 1
+
+In scope
+	•	Data preparation
+	•	Feature engineering
+	•	Unsupervised regime detection
+	•	Regime interpretation
+	•	Regime visualization
+	•	Model evaluation and stability checks
+
+Out of scope for now
+	•	Full CVA engine integration
+	•	Forward prediction as a main deliverable
+	•	Portfolio optimization
+	•	Real-time production deployment
+
+⸻
+
+3. Inputs
+
+Use the market data you already have:
+	•	Zero rates
+	•	FX volatility
+	•	CDS spreads
+
+These should be aligned to a common time index and transformed into features suitable for modeling.
+
+⸻
+
+4. Main Modeling Approach
+
+Use a 4-state Hidden Markov Model (HMM) as the core model.
+
+Why this is the right starting point:
+	•	It is time-series aware
+	•	It produces latent regimes directly
+	•	It gives transition probabilities
+	•	It is interpretable enough for risk work
+
+Possible later benchmark models:
+	•	Gaussian Mixture Model
+	•	Change point detection
+	•	Bayesian HMM
+	•	Markov-switching models
+
+⸻
+
+5. Workstreams
+
+Workstream A: Problem Definition and Design
+
+Define the modeling problem clearly.
+
+Tasks
+	•	Write the formal project statement
+	•	Define the business question and technical question
+	•	Decide the initial observation frequency:
+	•	daily is most likely best
+	•	Define the four-state assumption
+	•	Define success criteria
+
+Deliverable
+	•	One-page project definition note
+
+⸻
+
+Workstream B: Data Audit and Preparation
+
+Prepare clean, aligned modeling data.
+
+Tasks
+	•	Gather zero rates, FX vol, and CDS spread series
+	•	Check date coverage and overlaps
+	•	Check missing values
+	•	Check outliers and broken records
+	•	Align all series to one calendar
+	•	Decide filling policy
+	•	Build a clean master dataset
+
+Key decisions
+	•	Which tenor(s) of zero rates?
+	•	Which FX vol measure?
+	•	Which CDS names or indices?
+	•	Whether to model one counterparty, one region, or a basket
+
+Deliverable
+	•	Clean modeling table indexed by date
+
+⸻
+
+Workstream C: Feature Engineering
+
+Transform raw market data into model inputs.
+
+Core features
+
+Start with:
+	•	changes in zero rates
+	•	log changes or differences in FX volatility
+	•	log changes or differences in CDS spreads
+
+Possible enhanced features
+
+Add later if useful:
+	•	rolling volatility of rate changes
+	•	rolling volatility of CDS changes
+	•	slope between two rate tenors
+	•	FX vol term structure proxy
+	•	rolling correlation between FX vol and CDS
+	•	spread momentum
+
+Tasks
+	•	Test stationarity-oriented transforms
+	•	Standardize features
+	•	Inspect distributions
+	•	Check feature correlation
+	•	Remove redundant or unstable features if necessary
+
+Deliverable
+	•	Final feature matrix for model training
+
+⸻
+
+Workstream D: Baseline Exploratory Analysis
+
+Understand the data before fitting the HMM.
+
+Tasks
+	•	Plot all transformed features over time
+	•	Compute summary statistics
+	•	Examine stress periods visually
+	•	Look for clustering in the feature space
+	•	Review correlation structure
+	•	Identify likely regime change periods by inspection
+
+Deliverable
+	•	Exploratory notebook with charts and comments
+
+⸻
+
+Workstream E: HMM Model Development
+
+Fit and test the 4-regime model.
+
+Tasks
+	•	Train Gaussian HMM on standardized features
+	•	Extract hidden states
+	•	Extract state probabilities
+	•	Extract transition matrix
+	•	Compare covariance structures if needed:
+	•	diagonal
+	•	full
+
+Practical checks
+	•	convergence
+	•	sensitivity to initialization
+	•	sensitivity to training window
+	•	whether all 4 states are meaningfully used
+
+Deliverable
+	•	Trained baseline 4-state HMM
+
+⸻
+
+Workstream F: Regime Interpretation
+
+Translate model states into meaningful market regimes.
+
+Tasks
+	•	Compute per-state mean and variance of each feature
+	•	Compare zero-rate, FX vol, and CDS behavior by state
+	•	Rank states from calm to stressed
+	•	Assign descriptive labels such as:
+	•	Calm
+	•	Transition
+	•	Stress
+	•	Crisis
+
+Important: the labels should be post hoc interpretations, not imposed during training.
+
+Deliverable
+	•	Regime characterization table
+
+⸻
+
+Workstream G: Visualization
+
+Make regime behavior visible and interpretable.
+
+Tasks
+	•	Plot time series with shaded regime regions
+	•	Plot regime probability time series
+	•	Plot transition matrix heatmap
+	•	Plot feature distributions by regime
+	•	Plot state occupancy over time
+
+Deliverable
+	•	Visual regime report
+
+⸻
+
+Workstream H: Validation and Robustness
+
+Check whether the model is useful and stable.
+
+Questions to answer
+	•	Are the regimes persistent enough to be meaningful?
+	•	Do regime assignments line up with recognizable market stress periods?
+	•	Does the model produce similar structures across re-runs?
+	•	Are the states interpretable, or just statistical artifacts?
+
+Tasks
+	•	test different random seeds
+	•	test sub-periods
+	•	test alternative transforms
+	•	compare 3-, 4-, and 5-state models as a robustness check
+	•	assess whether 4 states is justified
+
+Deliverable
+	•	Model validation note
+
+⸻
+
+Workstream I: Optional Prediction Layer
+
+Keep this secondary, as you wanted.
+
+Possible outputs
+	•	next-step regime probability
+	•	regime persistence probability
+	•	transition risk alerts
+
+Tasks
+	•	use transition matrix for one-step state forecasts
+	•	assess whether forecasts are stable enough to report
+	•	avoid overselling predictive power
+
+Deliverable
+	•	Optional regime outlook module
+
+⸻
+
+Workstream J: CVA Application Layer
+
+This comes after the regime model is stable.
+
+Goal
+
+Map detected regimes to CVA-relevant behavior.
+
+Example questions
+	•	In which regimes are CDS spreads elevated?
+	•	In which regimes is FX volatility elevated?
+	•	Which regimes correspond to higher wrong-way risk concerns?
+	•	How should stress testing differ by regime?
+
+Deliverable
+	•	Concept note on regime-aware CVA analysis
+
+⸻
+
+6. Project Phases and Milestones
+
+Phase 1 — Framing and Data
+
+Objective: get to a clean dataset and agreed model design.
+
+Milestones
+	•	project statement finalized
+	•	data inventory completed
+	•	clean aligned dataset built
+	•	initial features defined
+
+⸻
+
+Phase 2 — Exploratory Analysis
+
+Objective: understand the behavior of the inputs.
+
+Milestones
+	•	transformed series reviewed
+	•	initial charts produced
+	•	candidate stress periods identified
+	•	feature set refined
+
+⸻
+
+Phase 3 — Baseline HMM Build
+
+Objective: fit the first working 4-state model.
+
+Milestones
+	•	HMM trained
+	•	hidden states extracted
+	•	transition matrix computed
+	•	regime plots produced
+
+⸻
+
+Phase 4 — Interpretation and Validation
+
+Objective: make the model credible and explainable.
+
+Milestones
+	•	states interpreted
+	•	robustness tests completed
+	•	alternative specifications checked
+	•	final baseline model selected
+
+⸻
+
+Phase 5 — Optional Extensions
+
+Objective: expand only after the baseline is sound.
+
+Milestones
+	•	probability forecasting added
+	•	regime reporting improved
+	•	CVA linkage explored
+
+⸻
+
+7. Deliverables
+
+By the end of the main project, you should have:
+	•	a clear project definition
+	•	a clean modeling dataset
+	•	a reusable feature engineering pipeline
+	•	a trained 4-state HMM
+	•	regime labels and probabilities for each date
+	•	regime interpretation summary
+	•	transition matrix analysis
+	•	plots showing regime evolution
+	•	a validation and robustness summary
+	•	a roadmap for CVA integration
+
+⸻
+
+8. Suggested Folder Structure
+
+market_regime_project/
+│
+├── data/
+│   ├── raw/
+│   ├── processed/
+│
+├── notebooks/
+│   ├── 01_data_audit.ipynb
+│   ├── 02_feature_engineering.ipynb
+│   ├── 03_exploratory_analysis.ipynb
+│   ├── 04_hmm_baseline.ipynb
+│   ├── 05_validation.ipynb
+│
+├── src/
+│   ├── data_loader.py
+│   ├── preprocessing.py
+│   ├── feature_engineering.py
+│   ├── hmm_model.py
+│   ├── regime_analysis.py
+│   ├── visualization.py
+│
+├── reports/
+│   ├── figures/
+│   ├── project_note.md
+│   ├── validation_note.md
+│
+└── README.md
+
+
+⸻
+
+9. Success Criteria
+
+The first version is successful if:
+	•	the model consistently uses four meaningful states
+	•	the states are interpretable in terms of rates, vol, and credit spreads
+	•	regime shifts are visible and plausible
+	•	the transition matrix shows sensible persistence
+	•	the pipeline can be rerun reproducibly on updated data
+
+⸻
+
+10. Risks to Watch
+
+Main risks in this kind of project:
+	•	too few informative features
+	•	non-stationary raw inputs
+	•	unstable state assignments
+	•	over-interpretation of weak states
+	•	choosing four regimes when the data may support fewer or more
+
+The solution is to treat interpretation carefully and include robustness testing early.
+
+⸻
+
+11. Recommended Order of Execution
+
+This is the order I would use:
+	1.	finalize feature definitions
+	2.	clean and align the data
+	3.	run exploratory analysis
+	4.	fit the baseline 4-state HMM
+	5.	interpret the states
+	6.	validate robustness
+	7.	add optional prediction layer
+	8.	connect to CVA questions
+
+⸻
+
+12. First Concrete Tasks
+
+Your immediate next tasks should be:
+
+Task 1: define the exact series to use
+	•	which zero rates
+	•	which FX vol series
+	•	which CDS spreads
+
+Task 2: decide transforms
+	•	differences or log differences for each variable
+
+Task 3: build the first clean feature table
+
+Task 4: fit the first 4-state HMM and inspect the output
+
+⸻
+
+I can turn this into a week-by-week implementation plan next, or into a formal project proposal document.
