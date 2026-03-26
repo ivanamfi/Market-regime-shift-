@@ -1,0 +1,99 @@
+Here’s a clear, concise, and professional statement of your project — pitched at a level suitable for research, a CV, or internal proposal:
+
+⸻
+
+Project Statement
+
+Title:
+Machine Learning–Driven Market Regime Detection for Credit Risk and CVA Sensitivity Analysis
+
+⸻
+
+Objective
+
+Develop a machine learning framework to identify latent market regimes using key financial risk indicators—specifically interest rates, FX volatility, and CDS spreads—and to analyse how these regimes influence credit risk dynamics and CVA-relevant exposures.
+
+⸻
+
+Core Idea
+
+Financial markets evolve through distinct but unobserved regimes (e.g., calm, stress, crisis). These regimes are characterised by changes in:
+	•	interest rate movements
+	•	market volatility
+	•	credit spreads
+
+This project uses unsupervised machine learning, specifically a Hidden Markov Model (HMM), to:
+	•	infer these hidden regimes from observed data
+	•	estimate their transition dynamics
+	•	quantify their statistical properties
+
+⸻
+
+Methodology
+	1.	Feature Construction
+	•	Changes in zero rates
+	•	FX implied volatility (level or log-change)
+	•	Changes in CDS spreads
+	2.	Model
+	•	Gaussian Hidden Markov Model with 4 latent states
+	•	Trained on standardized multivariate time series
+	3.	Outputs
+	•	Regime classification at each time step
+	•	Regime probabilities
+	•	Transition matrix between regimes
+	•	Regime-specific statistical profiles
+
+⸻
+
+Interpretation
+
+The model identifies regimes such as:
+	•	low-volatility / tight-spread environments
+	•	transitional market conditions
+	•	high-volatility / widening-spread stress regimes
+	•	crisis states with extreme dislocations
+
+These regimes emerge endogenously from the data, without predefined labels.
+
+⸻
+
+Relevance to CVA
+
+CVA is highly sensitive to:
+	•	counterparty credit spreads
+	•	market volatility
+	•	correlation structure
+
+By conditioning on detected regimes, this framework enables:
+	•	regime-dependent risk assessment
+	•	identification of periods of elevated CVA exposure
+	•	improved stress scenario design
+
+⸻
+
+Deliverables
+	•	A reproducible ML pipeline for regime detection
+	•	Regime-labelled time series
+	•	Statistical characterisation of each regime
+	•	Visualisation of regime evolution
+	•	Transition dynamics between regimes
+
+⸻
+
+Future Extensions
+	•	Regime-based CVA estimation and stress testing
+	•	Forecasting regime transitions
+	•	Integration with exposure simulation models
+	•	Extension to multi-asset and macroeconomic factors
+
+⸻
+
+One-Line Summary
+
+A machine learning system that discovers hidden market regimes from rates, volatility, and credit data, forming a foundation for regime-aware CVA and credit risk analysis.
+
+⸻
+
+If you want, I can next:
+	•	tighten this into a CV bullet / GitHub README version, or
+	•	make it more mathematically rigorous (research paper style).
